@@ -8,9 +8,12 @@ repository in the organization that the Renovate app is installed on.
 
 - **Rules:** everything comes from the shared preset,
   [`github>kaperkunde/common-public//renovate/default`](https://github.com/kaperkunde/common-public/blob/main/renovate/default.json).
-  - `@kaperkunde/*` updates are grouped and merge themselves once the app's checks pass.
-  - Third-party minors and patches arrive as one pull request a week, and patches merge themselves.
-  - Majors wait for a person.
+  - Every update merges itself once the repository's checks pass; one whose checks fail stays
+    open for a person. A repository with no checks on Renovate's pull requests merges nothing.
+  - Third-party releases wait a day (`minimumReleaseAge`) before Renovate offers them.
+  - `@kaperkunde/*` updates come at once, grouped.
+  - Third-party minors and patches arrive as one pull request a week; majors, ours and
+    third-party, each get a pull request of their own.
 - **No onboarding pull requests.** A repository needs no `renovate.json` of its own
   (`onboarding: false`, `requireConfig: "optional"`). Renovate reads a repository's config
   from its default branch, which is production in most of these repositories, so nothing is
